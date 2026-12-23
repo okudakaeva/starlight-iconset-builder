@@ -6,12 +6,12 @@ $sib-custom-colors: () !default
 $sib-palette: () !default
 $sib-colors: map.merge($sib-palette, $sib-custom-colors)
 
-@function -sib-resolve-color($color)
+@function sib-resolve-color($color)
   @if meta.type-of($color) == 'string' and map.has-key($sib-colors, $color)
     @return map.get($sib-colors, $color)
   @return $color
 
-@function -sib-color($name)
+@function sib-color($name)
   @if map.has-key($sib-colors, $name)
     @return map.get($sib-colors, $name)
   @warn "Starlight Iconset Builder: Color '#{$name}' not found in $sib-colors."

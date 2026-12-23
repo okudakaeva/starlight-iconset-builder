@@ -121,8 +121,8 @@ class DemoView {
     updateIconsFill () {
         const isLightFill = this.contrastYiq(this.activeFill, 200) === 'black';
 
-        this.listNode.querySelectorAll('.icon-wrapper').forEach((wrapper) => {
-            wrapper.classList.toggle('icon-wrapper--dark', isLightFill);
+        this.listNode.querySelectorAll('.block-wrapper').forEach((wrapper) => {
+            wrapper.classList.toggle('block-wrapper--dark', isLightFill);
         });
 
         this.listNode.querySelectorAll('.icon-preview').forEach((node) => {
@@ -163,6 +163,24 @@ class DemoView {
         this.fillDropdownNode = document.createElement('div');
         this.fillDropdownNode.className = 'fill-dropdown';
 
+        const closePicker = () => {
+            picker.classList.remove('is-open');
+            document.removeEventListener('click', onOutsideClick);
+            document.removeEventListener('keydown', onEscapeKey);
+        };
+
+        const onOutsideClick = (e) => {
+            if (!picker.contains(e.target)) {
+                closePicker();
+            }
+        };
+
+        const onEscapeKey = (e) => {
+            if (e.key === 'Escape') {
+                closePicker();
+            }
+        };
+
         this.allColors.forEach((color) => {
             const optionBtn = document.createElement('button');
             optionBtn.type = 'button';
@@ -180,7 +198,7 @@ class DemoView {
             optionBtn.appendChild(text);
 
             optionBtn.addEventListener('click', () => {
-                picker.classList.remove('is-open');
+                closePicker();
                 this.setActiveFill(color.hex, color.variable);
             });
 
@@ -189,12 +207,12 @@ class DemoView {
 
         trigger.addEventListener('click', (e) => {
             e.stopPropagation();
-            picker.classList.toggle('is-open');
-        });
-
-        document.addEventListener('click', (e) => {
-            if (!picker.contains(e.target)) {
-                picker.classList.remove('is-open');
+            const isOpen = picker.classList.toggle('is-open');
+            if (isOpen) {
+                document.addEventListener('click', onOutsideClick);
+                document.addEventListener('keydown', onEscapeKey);
+            } else {
+                closePicker();
             }
         });
 
@@ -218,6 +236,20 @@ class DemoView {
             const value = e.target.value.trim();
             if (this.debounceTimer) clearTimeout(this.debounceTimer);
             this.debounceTimer = setTimeout(() => this.filterAndRender(value), 180);
+        });
+
+        this.searchInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && this.searchInput.value) {
+                if (this.debounceTimer) clearTimeout(this.debounceTimer);
+                this.searchInput.value = '';
+                this.filterAndRender('');
+            }
+        });
+
+        searchBox.addEventListener('click', (e) => {
+            if (e.target !== this.searchInput) {
+                this.searchInput.focus();
+            }
         });
 
         searchBox.appendChild(this.searchInput);
@@ -260,13 +292,9 @@ class DemoView {
 
         const wrapper = document.createElement('div');
         wrapper.className = 'icon-wrapper';
-        if (this.contrastYiq(this.activeFill, 200) === 'black') {
-            wrapper.classList.add('icon-wrapper--dark');
-        }
 
         const preview = document.createElement('div');
         preview.className = 'icon-preview';
-        preview.dataset.svgTemplate = icon.svgTemplate;
         preview.style.width = icon.width;
         preview.style.height = icon.height;
         preview.style.backgroundRepeat = 'no-repeat';
@@ -281,6 +309,8 @@ class DemoView {
             badge.className = 'badge-color';
             badge.textContent = 'color';
             blockNode.appendChild(badge);
+        } else {
+            preview.dataset.svgTemplate = icon.svgTemplate;
         }
 
         const isNonStandard = parseInt(icon.width, 10) !== 24 || parseInt(icon.height, 10) !== 24;
@@ -341,6 +371,7 @@ class DemoView {
         const iconsSection = document.createElement('div');
         iconsSection.className = 'block';
         iconsSection.innerHTML = '<h1>Icons</h1>';
+        const isLightFill = this.contrastYiq(this.activeFill, 200) === 'black';
 
         if (this.filteredSets.length) {
             this.filteredSets.forEach((set) => {
@@ -349,31 +380,35 @@ class DemoView {
                 iconsSection.appendChild(setTitle);
 
                 const wrapper = document.createElement('div');
-                wrapper.className = `block-wrapper ${ set.name }`;
+                wrapper.className = `block-wrapper ${ set.name } ${ isLightFill ? 'block-wrapper--dark' : ''}`;
                 set.icons.forEach((icon) => {
                     wrapper.appendChild(this.createIconBlock(set.name, icon, query));
                 });
                 iconsSection.appendChild(wrapper);
             });
         } else {
-            iconsSection.innerHTML += '<div class="nothing-found">No matching icons found</div>';
+            const wrapper = document.createElement('div');
+            wrapper.className = 'nothing-found';
+            wrapper.innerText = 'No matching icons found';
+            iconsSection.appendChild(wrapper);
         }
 
         // Colors section
         const colorsSection = document.createElement('div');
         colorsSection.className = 'block';
         colorsSection.innerHTML = '<h1>Colors</h1>';
+        const wrapper = document.createElement('div');
 
         if (this.filteredColors.length) {
-            const wrapper = document.createElement('div');
-            wrapper.className = 'block-wrapper';
+            wrapper.className = 'block-wrapper colors';
             this.filteredColors.forEach((color) => {
                 wrapper.appendChild(this.createColorBlock(color, query));
             });
-            colorsSection.appendChild(wrapper);
         } else {
-            colorsSection.innerHTML += '<div class="nothing-found">No matching colors found</div>';
+            wrapper.className = 'nothing-found';
+            wrapper.innerText = 'No matching colors found';
         }
+        colorsSection.appendChild(wrapper);
 
         this.listNode.appendChild(iconsSection);
 

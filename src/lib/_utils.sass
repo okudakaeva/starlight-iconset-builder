@@ -1,7 +1,7 @@
 @use "sass:list"
 @use "sass:string"
 
-@function -sib-str-split($string, $separator)
+@function sib-str-split($string, $separator)
 	$split-arr: ()
 	$index: string.index($string, $separator)
 
@@ -13,7 +13,7 @@
 
 	@return list.append($split-arr, $string, $separator: comma)
 
-@function -sib-str-replace($string, $search, $replace: '')
+@function sib-str-replace($string, $search, $replace: '')
 	$result: ''
 	$index: string.index($string, $search)
 
@@ -24,11 +24,11 @@
 
 	@return $result + $string
 
-@function -sib-url-encode($string)
+@function sib-url-encode($string)
 	$map: ('%': '%25', '<': '%3C', '>': '%3E', ' ': '%20', '!': '%21', '*': '%2A', "'": '%27', '"': '%22', '(': '%28', ')': '%29', ';': '%3B', ':': '%3A', '@': '%40', '&': '%26', '=': '%3D', '+': '%2B', '$': '%24', ',': '%2C', '/': '%2F', '?': '%3F', '#': '%23', '[': '%5B', ']': '%5D')
 
 	$new: '#{$string}'
 	@each $search, $replace in $map
-		$new: -sib-str-replace($new, $search, $replace)
+		$new: sib-str-replace($new, $search, $replace)
 
 	@return $new
