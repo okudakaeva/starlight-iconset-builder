@@ -1,8 +1,28 @@
-@use "../lib/index" as *
+@use "palette" as *
+@use "icons" as demo-icons
+
+$sib-demo-palette:     () !default
+
+@use "../lib/index" as * with (
+	$sib-custom-colors: $sib-demo-palette,
+	$sib-custom-icons: demo-icons.$sib-icons-list
+)
+
+:root
+	--obsidian-mist: #232634
+	--twilight-slate: #414559
+	--dusk-pebble: #737994
+	--moonlight-cloud: #E6E9EF
+	--butter-glow: #F9E2AF
+	--cornflower-dream: #8CAAEE
+	--sage-meadow: #A6D189
+	--lilac-haze: #EAE2F8
+	--terracotta-clay: #E78284
+
 
 body
 	background-color: #ffffff
-	color: $sib-obsidian-mist
+	color: var(--obsidian-mist)
 	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif
 	margin: 0
 	padding: 0
@@ -21,12 +41,12 @@ body
 	h2
 		margin-top: 12px
 		font-size: 18px
-		color: $sib-twilight-slate
+		color: var(--twilight-slate)
 
 .block-wrapper
 	display: flex
 	flex-wrap: wrap
-	box-shadow: 0 2px 12px rgba($sib-obsidian-mist, .12)
+	box-shadow: 0 2px 12px color-mix(in srgb, var(--obsidian-mist) 12%, transparent)
 	+sib-inline-svg('<svg xmlns="http://www.w3.org/2000/svg" width="200" height="400"><defs><pattern id="a" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M0 0h10v10H0z" opacity=".06"/><path fill="#fff" d="M10 0h10v10H10z"/><path d="M10 10h10v10H10z" opacity=".06"/><path fill="#fff" d="M0 10h10v10H0z"/></pattern></defs><rect width="100%" height="100%" fill="url(#a)"/></svg>')
 
 .item
@@ -48,7 +68,7 @@ body
 
 	.apply-fill-btn
 		position: absolute
-		top: 4px
+		bottom: 4px
 		right: 6px
 		font-size: 11px
 		padding: 2px 6px
@@ -64,7 +84,7 @@ body
 
 .icon
 	text-align: center
-	border: 1px solid rgba($sib-obsidian-mist, .12)
+	border: 1px solid color-mix(in srgb, var(--obsidian-mist) 12%, transparent)
 	border-bottom: 0
 	position: relative
 	overflow: hidden
@@ -76,11 +96,21 @@ body
 		display: inline-flex
 		align-items: center
 		justify-content: center
-		min-width: 24px
-		min-height: 24px
-		padding: 8px
+		width: 40px
+		height: 40px
+		padding: 6px
 		border-radius: 6px
-		background-color: rgba($sib-obsidian-mist, .06)
+		background-color: color-mix(in srgb, var(--obsidian-mist) 6%, transparent)
+		transition: background-color .18s ease
+
+		&--dark
+			background-color: var(--obsidian-mist)
+
+		.icon-preview
+			max-width: 100%
+			max-height: 100%
+			background-size: contain
+
 
 	.badge-color
 		position: absolute
@@ -89,8 +119,8 @@ body
 		font-size: 10px
 		padding: 1px 5px
 		border-radius: 4px
-		background-color: $sib-lilac-haze
-		color: $sib-obsidian-mist
+		background-color: var(--lilac-haze)
+		color: var(--obsidian-mist)
 
 	.label
 		position: absolute
@@ -99,7 +129,7 @@ body
 		left: 0
 		background-color: #ffffff
 		box-sizing: border-box
-		border-top: 1px solid rgba($sib-obsidian-mist, .12)
+		border-top: 1px solid color-mix(in srgb, var(--obsidian-mist) 12%, transparent)
 		height: 44px
 		z-index: 1
 
@@ -111,18 +141,18 @@ body
 	text-overflow: ellipsis
 
 .size
-	color: $sib-dusk-pebble
+	color: var(--dusk-pebble)
 	font-size: 11px
 
 	&.warning-size
-		color: $sib-terracotta-clay
+		color: var(--terracotta-clay)
 		font-weight: 600
 
 .font-white
-	color: #ffffff
+	color: #ffffff !important
 
 .font-black
-	color: $sib-obsidian-mist
+	color: var(--obsidian-mist) !important
 
 #app
 	padding-top: 68px
@@ -136,7 +166,7 @@ body
 	z-index: 1000
 	top: 0
 	left: 0
-	border-bottom: 1px solid $sib-moonlight-cloud
+	border-bottom: 1px solid var(--moonlight-cloud)
 	display: flex
 	gap: 12px
 	align-items: center
@@ -160,40 +190,100 @@ body
 		width: 100%
 		box-sizing: border-box
 		line-height: 28px
-		border: 1px solid $sib-moonlight-cloud
+		border: 1px solid var(--moonlight-cloud)
 		padding: 4px 38px 4px 12px
 		border-radius: 6px
 		font-size: 14px
-		color: $sib-obsidian-mist
+		color: var(--obsidian-mist)
 		outline: none
 
 		&:focus
-			border-color: $sib-cornflower-dream
+			border-color: var(--cornflower-dream)
+
+	.fill-picker
+		position: relative
+
+		&.is-open .fill-dropdown
+			display: flex
 
 	.active-fill-pill
 		display: inline-flex
 		align-items: center
 		gap: 8px
 		padding: 6px 12px
+		border: none
 		border-radius: 6px
-		background-color: $sib-moonlight-cloud
+		background-color: var(--moonlight-cloud)
+		color: var(--obsidian-mist)
+		font-family: inherit
 		font-size: 13px
+		font-weight: 500
 		white-space: nowrap
+		cursor: pointer
 
-		.swatch
-			width: 14px
-			height: 14px
-			border-radius: 50%
-			border: 1px solid rgba($sib-obsidian-mist, .25)
+		&:after
+			content: '▾'
+			font-size: 11px
+			color: var(--twilight-slate)
+			margin-left: 2px
+
+	.swatch
+		width: 14px
+		height: 14px
+		border-radius: 50%
+		border: 1px solid color-mix(in srgb, var(--obsidian-mist) 25%, transparent)
+		flex-shrink: 0
+
+	.fill-prefix
+		color: var(--twilight-slate)
+		font-weight: 500
+
+	.fill-dropdown
+		display: none
+		flex-direction: column
+		position: absolute
+		top: calc(100% + 6px)
+		right: 0
+		min-width: 260px
+		max-height: 320px
+		overflow-y: auto
+		padding: 4px
+		background: #ffffff
+		border: 1px solid var(--moonlight-cloud)
+		border-radius: 8px
+		box-shadow: 0 8px 24px color-mix(in srgb, var(--obsidian-mist) 16%, transparent)
+		z-index: 1001
+
+	.fill-option
+		display: flex
+		align-items: center
+		gap: 8px
+		width: 100%
+		padding: 6px 10px
+		border: none
+		border-radius: 5px
+		background: transparent
+		color: var(--obsidian-mist)
+		font-family: inherit
+		font-size: 13px
+		text-align: left
+		cursor: pointer
+
+		&:hover
+			background-color: color-mix(in srgb, var(--obsidian-mist) 6%, transparent)
+
+		&.is-active
+			background-color: var(--moonlight-cloud)
+			font-weight: 600
 
 .nothing-found
 	padding: 48px 24px
 	text-align: center
-	color: $sib-dusk-pebble
+	color: var(--dusk-pebble)
 	font-size: 15px
 
 .highlight
-	background-color: rgba($sib-butter-glow, .9)
+	background-color: color-mix(in srgb, var(--butter-glow) 90%, transparent)
 	padding: 1px 2px
 	border-radius: 2px
 
@@ -205,9 +295,9 @@ body
 
 	.noty
 		padding: 10px 14px
-		background-color: $sib-sage-meadow
-		box-shadow: 0 4px 14px rgba($sib-obsidian-mist, .2)
-		color: $sib-obsidian-mist
+		background-color: var(--sage-meadow)
+		box-shadow: 0 4px 14px color-mix(in srgb, var(--obsidian-mist) 20%, transparent)
+		color: var(--obsidian-mist)
 		border-radius: 6px
 		font-size: 13px
 		display: inline-block

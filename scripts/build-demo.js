@@ -1,46 +1,63 @@
 const fs = require('fs');
 const path = require('path');
+const sass = require('sass');
 const { generateAllSets } = require('./core-generator');
 const { getDemoColors } = require('./build-colors');
 
 const ROOT_DIR = path.resolve(__dirname, '..');
-const LIB_DIR = path.join(ROOT_DIR, 'src', 'lib');
-const SETS_DIR = path.join(LIB_DIR, 'sets');
 const DEMO_SRC_DIR = path.join(ROOT_DIR, 'src', 'demo');
-const DIST_DIR = path.join(ROOT_DIR, 'dist');
-const DIST_GENERATED_DIR = path.join(DIST_DIR, 'generated');
-const COLORS_SASS_PATH = path.join(LIB_DIR, '_colors.sass');
+const LIB_DIR = path.join(ROOT_DIR, 'src', 'lib');
 
-function ensureDir(dirPath) {
+function ensureDir (dirPath) {
     if (!fs.existsSync(dirPath)) {
         fs.mkdirSync(dirPath, { recursive: true });
     }
 }
 
-function encodeSvgDataUri(svgString, fillHex = '#232634') {
+function encodeSvgDataUri (svgString, fillHex = '#232634') {
     const withFill = svgString.replace(/#\{\$fill}/g, fillHex);
     const encoded = encodeURIComponent(withFill)
             .replace(/'/g, '%27')
             .replace(/"/g, '%22');
-    return `data:image/svg+xml;charset=utf-8,${encoded}`;
+    return `data:image/svg+xml;charset=utf-8,${ encoded }`;
 }
 
-function run() {
-    console.log('🌟 Building Starlight Iconset Builder demo into dist/...');
-    fs.rmSync(DIST_DIR, { recursive: true, force: true });
-    ensureDir(DIST_GENERATED_DIR);
-
-    if (!fs.existsSync(SETS_DIR)) {
-        fs.mkdirSync(SETS_DIR, { recursive: true });
+function writeDemoPaletteSass (outGeneratedDir, colorsSassPath, colors) {
+    const targetPalette = path.join(outGeneratedDir, '_palette.sass');
+    if (colorsSassPath && fs.existsSync(colorsSassPath)) {
+        let content = fs.readFileSync(colorsSassPath, 'utf8');
+        if (!content.includes('$sib-demo-palette')) {
+            const entries = colors.map((c) => `'${ c.name }': ${ c.variable }`).join(', ');
+            content += `\n$sib-demo-palette: (${ entries })\n`;
+        }
+        fs.writeFileSync(targetPalette, content, 'utf8');
+    } else {
+        fs.writeFileSync(targetPalette, '$sib-demo-palette: () !default\n', 'utf8');
     }
+}
 
-    const generatedSets = generateAllSets(SETS_DIR, LIB_DIR);
-    const colors = getDemoColors(COLORS_SASS_PATH);
-    console.log(`📦 Processed ${generatedSets.length} icon set(s).`);
-    console.log(`🎨 Parsed ${colors.length} pastel color(s).`);
+function buildDemo ({ setsDir, outputDir, colorsSassPath }) {
+    const outGeneratedDir = path.join(outputDir, 'generated');
+    console.log(`🌟 Building Starlight Iconset Builder demo into ${ outputDir }...`);
+    fs.rmSync(outputDir, { recursive: true, force: true });
+    ensureDir(outGeneratedDir);
 
-    fs.copyFileSync(path.join(DEMO_SRC_DIR, 'index.html'), path.join(DIST_DIR, 'index.html'));
-    fs.copyFileSync(path.join(DEMO_SRC_DIR, 'demo.js'), path.join(DIST_DIR, 'demo.js'));
+    const generatedSets = generateAllSets(setsDir, outGeneratedDir);
+    const colors = colorsSassPath ? getDemoColors(colorsSassPath) : [];
+    console.log(`📦 Processed ${ generatedSets.length } icon set(s).`);
+    console.log(`🎨 Parsed ${ colors.length } color(s).`);
+
+    writeDemoPaletteSass(outGeneratedDir, colorsSassPath, colors);
+
+    fs.copyFileSync(path.join(DEMO_SRC_DIR, 'index.html'), path.join(outputDir, 'index.html'));
+    fs.copyFileSync(path.join(DEMO_SRC_DIR, 'demo.js'), path.join(outputDir, 'demo.js'));
+
+    const demoStylesPath = path.join(DEMO_SRC_DIR, 'styles.sass');
+    const compiled = sass.compile(demoStylesPath, {
+        loadPaths: [DEMO_SRC_DIR, outGeneratedDir, LIB_DIR],
+        style: 'compressed',
+    });
+    fs.writeFileSync(path.join(outGeneratedDir, 'demo.css'), compiled.css, 'utf8');
 
     const demoPayload = {
         generatedAt: new Date().toISOString(),
@@ -49,7 +66,7 @@ function run() {
             name: setName,
             icons: icons.map((icon) => ({
                 name: icon.name,
-                path: `${setName}/${icon.name}`,
+                path: `${ setName }/${ icon.name }`,
                 width: icon.width,
                 height: icon.height,
                 isMulticolor: icon.isMulticolor,
@@ -60,12 +77,12 @@ function run() {
     };
 
     fs.writeFileSync(
-            path.join(DIST_GENERATED_DIR, 'demo-data.json'),
+            path.join(outGeneratedDir, 'demo-data.json'),
             JSON.stringify(demoPayload, null, 2),
             'utf8'
     );
 
-    console.log('✅ Static demo ready in dist/');
+    console.log(`✅ Static demo ready in ${ outputDir }`);
 }
 
-run();
+module.exports = { buildDemo };

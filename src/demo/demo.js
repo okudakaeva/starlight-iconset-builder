@@ -4,8 +4,9 @@ class DemoView {
         this.allSets = data.sets || [];
         this.filteredColors = this.allColors;
         this.filteredSets = this.allSets;
-        this.activeFill = '#232634';
-        this.activeFillName = '$sib-obsidian-mist';
+        const defaultColor = this.allColors[0];
+        this.activeFill = defaultColor ? defaultColor.hex : '#000000';
+        this.activeFillName = defaultColor ? defaultColor.variable : 'black';
         this.notyTimer = null;
         this.debounceTimer = null;
 
@@ -22,7 +23,7 @@ class DemoView {
         document.body.appendChild(this.appNode);
     }
 
-    contrastYiq (hex) {
+    contrastYiq (hex, threshold = 128) {
         const cleanHex = hex.replace('#', '');
         const fullHex = cleanHex.length === 3
                 ? cleanHex.split('').map((c) => c + c).join('')
@@ -32,7 +33,7 @@ class DemoView {
         const g = (num >>> 8) & 0xff;
         const b = num & 0xff;
         const yiq = (r * 299 + g * 587 + b * 114) / 1000;
-        return yiq >= 128 ? 'black' : 'white';
+        return yiq >= threshold ? 'black' : 'white';
     }
 
     buildIconDataUri (svgTemplate, fillHex) {
@@ -96,19 +97,113 @@ class DemoView {
         this.activeFill = hex;
         this.activeFillName = varName;
         this.updateSearchIndicator();
-        this.renderList(this.searchInput?.value.trim() || '');
+        this.updateIconsFill();
         this.showNoty(`Preview fill changed to <b>${ varName }</b> (${ hex })`);
     }
 
     updateSearchIndicator () {
-        if (!this.swatchNode || !this.fillLabelNode) return;
-        this.swatchNode.style.backgroundColor = this.activeFill;
-        this.fillLabelNode.textContent = `Fill: ${ this.activeFillName }`;
+        if (this.swatchNode) {
+            this.swatchNode.style.backgroundColor = this.activeFill;
+        }
+        if (this.fillLabelNode) {
+            this.fillLabelNode.textContent = `${ this.activeFillName } (${ this.activeFill })`;
+        }
+        if (this.fillDropdownNode) {
+            this.fillDropdownNode.querySelectorAll('.fill-option').forEach((btn) => {
+                btn.classList.toggle(
+                        'is-active',
+                        btn.dataset.hex.toUpperCase() === this.activeFill.toUpperCase()
+                );
+            });
+        }
+    }
+
+    updateIconsFill () {
+        const isLightFill = this.contrastYiq(this.activeFill, 200) === 'black';
+
+        this.listNode.querySelectorAll('.icon-wrapper').forEach((wrapper) => {
+            wrapper.classList.toggle('icon-wrapper--dark', isLightFill);
+        });
+
+        this.listNode.querySelectorAll('.icon-preview').forEach((node) => {
+            const template = node.dataset.svgTemplate;
+            if (template) {
+                node.style.backgroundImage = this.buildIconDataUri(template, this.activeFill);
+            }
+        });
+    }
+
+    renderFillPicker () {
+        if (!this.allColors.length) {
+            return document.createDocumentFragment();
+        }
+
+        const picker = document.createElement('div');
+        picker.className = 'fill-picker';
+
+        const trigger = document.createElement('button');
+        trigger.type = 'button';
+        trigger.className = 'active-fill-pill';
+        trigger.title = 'Select fill color from palette';
+
+        this.swatchNode = document.createElement('span');
+        this.swatchNode.className = 'swatch';
+
+        const prefixNode = document.createElement('span');
+        prefixNode.className = 'fill-prefix';
+        prefixNode.textContent = 'Fill:';
+
+        this.fillLabelNode = document.createElement('span');
+        this.fillLabelNode.className = 'fill-value';
+
+        trigger.appendChild(this.swatchNode);
+        trigger.appendChild(prefixNode);
+        trigger.appendChild(this.fillLabelNode);
+
+        this.fillDropdownNode = document.createElement('div');
+        this.fillDropdownNode.className = 'fill-dropdown';
+
+        this.allColors.forEach((color) => {
+            const optionBtn = document.createElement('button');
+            optionBtn.type = 'button';
+            optionBtn.className = 'fill-option';
+            optionBtn.dataset.hex = color.hex;
+
+            const dot = document.createElement('span');
+            dot.className = 'swatch';
+            dot.style.backgroundColor = color.hex;
+
+            const text = document.createElement('span');
+            text.textContent = `${ color.variable } (${ color.hex })`;
+
+            optionBtn.appendChild(dot);
+            optionBtn.appendChild(text);
+
+            optionBtn.addEventListener('click', () => {
+                picker.classList.remove('is-open');
+                this.setActiveFill(color.hex, color.variable);
+            });
+
+            this.fillDropdownNode.appendChild(optionBtn);
+        });
+
+        trigger.addEventListener('click', (e) => {
+            e.stopPropagation();
+            picker.classList.toggle('is-open');
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!picker.contains(e.target)) {
+                picker.classList.remove('is-open');
+            }
+        });
+
+        picker.appendChild(trigger);
+        picker.appendChild(this.fillDropdownNode);
+        return picker;
     }
 
     renderSearch () {
-        this.searchNode.className = 'search';
-
         const searchBox = document.createElement('div');
         searchBox.className = 'search-box';
 
@@ -126,18 +221,13 @@ class DemoView {
         });
 
         searchBox.appendChild(this.searchInput);
+        return searchBox;
+    }
 
-        const fillPill = document.createElement('div');
-        fillPill.className = 'active-fill-pill';
-        this.swatchNode = document.createElement('span');
-        this.swatchNode.className = 'swatch';
-        this.fillLabelNode = document.createElement('span');
-
-        fillPill.appendChild(this.swatchNode);
-        fillPill.appendChild(this.fillLabelNode);
-
-        this.searchNode.appendChild(searchBox);
-        this.searchNode.appendChild(fillPill);
+    renderToolbar () {
+        this.searchNode.className = 'search';
+        this.searchNode.appendChild(this.renderSearch());
+        this.searchNode.appendChild(this.renderFillPicker());
         this.updateSearchIndicator();
     }
 
@@ -170,8 +260,13 @@ class DemoView {
 
         const wrapper = document.createElement('div');
         wrapper.className = 'icon-wrapper';
+        if (this.contrastYiq(this.activeFill, 200) === 'black') {
+            wrapper.classList.add('icon-wrapper--dark');
+        }
 
         const preview = document.createElement('div');
+        preview.className = 'icon-preview';
+        preview.dataset.svgTemplate = icon.svgTemplate;
         preview.style.width = icon.width;
         preview.style.height = icon.height;
         preview.style.backgroundRepeat = 'no-repeat';
@@ -281,11 +376,14 @@ class DemoView {
         }
 
         this.listNode.appendChild(iconsSection);
-        this.listNode.appendChild(colorsSection);
+
+        if (this.allColors.length) {
+            this.listNode.appendChild(colorsSection);
+        }
     }
 
     render () {
-        this.renderSearch();
+        this.renderToolbar();
         this.renderList();
     }
 }

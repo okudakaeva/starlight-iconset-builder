@@ -7,12 +7,11 @@
 
 	@while $index != null
 		$item: string.slice($string, 1, $index - 1)
-		$split-arr: list.append($split-arr, $item)
+		$split-arr: list.append($split-arr, $item, $separator: comma)
 		$string: string.slice($string, $index + string.length($separator))
 		$index: string.index($string, $separator)
 
-	$split-arr: list.append($split-arr, $string)
-	@return $split-arr
+	@return list.append($split-arr, $string, $separator: comma)
 
 @function -sib-str-replace($string, $search, $replace: '')
 	$result: ''

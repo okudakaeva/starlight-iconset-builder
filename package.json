@@ -15,13 +15,13 @@
   ],
   "author": "Oksana Kudakaeva <https://github.com/okudakaeva>",
   "license": "MIT",
-  "homepage": "https://github.com/starlight-iconset-builder#readme",
+  "homepage": "https://github.com/okudakaeva/starlight-iconset-builder#readme",
   "bugs": {
-    "url": "https://github.com/starlight-iconset-builder/issues"
+    "url": "https://github.com/okudakaeva/starlight-iconset-builder/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/starlight-iconset-builder.git"
+    "url": "git+https://github.com/okudakaeva/starlight-iconset-builder.git"
   },
   "main": "src/lib/index.sass",
   "sass": "src/lib/index.sass",
@@ -33,24 +33,23 @@
   },
   "files": [
     "bin/",
-    "scripts/core-generator.js",
+    "scripts/",
     "src/lib/",
-    "!src/lib/sets/",
+    "src/demo/",
     "README.md",
     "LICENSE"
   ],
   "scripts": {
-    "build": "node ./scripts/build-demo.js && sass src/demo/styles.sass dist/generated/demo.css --no-source-map",
-    "prepublishOnly": "npm run build"
+    "build": "node ./bin/cli.js ./example/sets ./dist --demo --colors ./example/_palette.sass",
+    "test": "node --test",
+    "prepublishOnly": "npm test && npm run build"
   },
   "peerDependencies": {
     "sass": "^1.33.0"
   },
   "dependencies": {
+    "sass": "^1.77.0",
     "svgo": "^3.3.2",
     "svgson": "^5.3.1"
-  },
-  "devDependencies": {
-    "sass": "^1.77.0"
   }
 }
