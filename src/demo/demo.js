@@ -392,7 +392,7 @@ class DemoView {
                 iconsSection.appendChild(setTitle);
 
                 const wrapper = document.createElement('div');
-                wrapper.className = `block-wrapper ${ set.name } ${ isLightFill ? 'block-wrapper--dark' : ''}`;
+                wrapper.className = `block-wrapper ${ set.name } ${ isLightFill ? 'block-wrapper--dark' : '' }`;
                 set.icons.forEach((icon) => {
                     wrapper.appendChild(this.createIconBlock(set.name, icon, query));
                 });
@@ -433,7 +433,7 @@ class DemoView {
         }
     }
 
-    renderFooter() {
+    renderFooter () {
         const officialLink = document.createElement('a');
         officialLink.href = 'https://github.com/okudakaeva/starlight-iconset-builder';
         officialLink.target = '_blank';

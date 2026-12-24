@@ -28,6 +28,10 @@
   min-width: $dropdown-w
   box-sizing: border-box
 
+=inert()
+  user-select: none
+  pointer-events: none
+
 html
   background-color: var(--obsidian-mist)
   margin: 0
@@ -96,11 +100,6 @@ body
   flex-direction: column
   justify-content: center
   position: relative
-  transition: transform .12s ease
-
-  &:hover
-    transform: translateY(-$shadow-w)
-    z-index: 2
 
   .apply-fill-btn
     position: absolute
@@ -151,6 +150,7 @@ body
 
 
   .badge-color
+    +inert()
     position: absolute
     top: $gap-md
     right: $gap-md
@@ -354,6 +354,7 @@ body
     display: inline-block
 
 .section-hint
+  +inert()
   display: inline-block
   margin-left: $gap-bs
   font-size: $font-bs

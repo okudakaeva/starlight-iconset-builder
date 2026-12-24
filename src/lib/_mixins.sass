@@ -10,58 +10,58 @@ $sib-all-icons: map.merge($sib-icons-list, $sib-custom-icons)
 $sib-default-fill: #000 !default
 
 @function sib-get-icon-meta($icon-path)
-	$parts: sib-str-split($icon-path, '/')
-	@if list.length($parts) != 2
-		@error "Starlight Iconset Builder: Icon path must be 'set/name', got '#{$icon-path}'."
+  $parts: sib-str-split($icon-path, '/')
+  @if list.length($parts) != 2
+    @error "Starlight Iconset Builder: Icon path must be 'set/name', got '#{$icon-path}'."
 
-	$set-name: list.nth($parts, 1)
-	$icon-name: list.nth($parts, 2)
+  $set-name: list.nth($parts, 1)
+  $icon-name: list.nth($parts, 2)
 
-	$set: map.get($sib-all-icons, $set-name)
-	@if not $set
-		@error "Starlight Iconset Builder: Icon set '#{$set-name}' not found."
+  $set: map.get($sib-all-icons, $set-name)
+  @if not $set
+    @error "Starlight Iconset Builder: Icon set '#{$set-name}' not found."
 
-	$icon: map.get($set, $icon-name)
-	@if not $icon
-		@error "Starlight Iconset Builder: Icon '#{$icon-name}' not found in set '#{$set-name}'."
+  $icon: map.get($set, $icon-name)
+  @if not $icon
+    @error "Starlight Iconset Builder: Icon '#{$icon-name}' not found in set '#{$set-name}'."
 
-	@return $icon
+  @return $icon
 
 @function sib-icon-width($icon-path)
-	$icon: sib-get-icon-meta($icon-path)
-	@return map.get($icon, 'width')
+  $icon: sib-get-icon-meta($icon-path)
+  @return map.get($icon, 'width')
 
 @function sib-icon-height($icon-path)
-	$icon: sib-get-icon-meta($icon-path)
-	@return map.get($icon, 'height')
+  $icon: sib-get-icon-meta($icon-path)
+  @return map.get($icon, 'height')
 
 @function -sib-icon-url($icon-path, $fill: $sib-default-fill)
-	$icon: sib-get-icon-meta($icon-path)
-	$fn: map.get($icon, 'fn')
-	$resolved-fill: sib-resolve-color($fill)
-	$svg-raw: meta.call($fn, $resolved-fill)
-	@return url("data:image/svg+xml;charset=utf-8,#{sib-url-encode($svg-raw)}")
+  $icon: sib-get-icon-meta($icon-path)
+  $fn: map.get($icon, 'fn')
+  $resolved-fill: sib-resolve-color($fill)
+  $svg-raw: meta.call($fn, $resolved-fill)
+  @return url("data:image/svg+xml;charset=utf-8,#{sib-url-encode($svg-raw)}")
 
 =sib-inline-svg($svg-raw, $important: false)
-	@if $important
-		background-image: url("data:image/svg+xml;charset=utf-8,#{sib-url-encode($svg-raw)}") !important
-	@else
-		background-image: url("data:image/svg+xml;charset=utf-8,#{sib-url-encode($svg-raw)}")
+  @if $important
+    background-image: url("data:image/svg+xml;charset=utf-8,#{sib-url-encode($svg-raw)}") !important
+  @else
+    background-image: url("data:image/svg+xml;charset=utf-8,#{sib-url-encode($svg-raw)}")
 
 =sib-icon($icon-path, $fill: $sib-default-fill, $dims: true, $center: true, $important: false)
-	@if $important
-		background-image: -sib-icon-url($icon-path, $fill) !important
-		background-repeat: no-repeat !important
-		@if $center
-			background-position: center !important
-		@if $dims
-			width: sib-icon-width($icon-path) !important
-			height: sib-icon-height($icon-path) !important
-	@else
-		background-image: -sib-icon-url($icon-path, $fill)
-		background-repeat: no-repeat
-		@if $center
-			background-position: center
-		@if $dims
-			width: sib-icon-width($icon-path)
-			height: sib-icon-height($icon-path)
+  @if $important
+    background-image: -sib-icon-url($icon-path, $fill) !important
+    background-repeat: no-repeat !important
+    @if $center
+      background-position: center !important
+    @if $dims
+      width: sib-icon-width($icon-path) !important
+      height: sib-icon-height($icon-path) !important
+  @else
+    background-image: -sib-icon-url($icon-path, $fill)
+    background-repeat: no-repeat
+    @if $center
+      background-position: center
+    @if $dims
+      width: sib-icon-width($icon-path)
+      height: sib-icon-height($icon-path)
