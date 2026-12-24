@@ -153,8 +153,11 @@ Load `starlight-iconset-builder` alongside your generated icon sets and auto-gen
 Useful for one-off patterns, dividers, or decorative SVG backgrounds right inside your stylesheet:
 
 ```sass
+$obsidian-mist:    #232634
+$opacity: .06
+
 .checkerboard-surface
-  +sib-inline-svg('<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"><path fill="#232634" d="M0 0h10v10H0z" opacity=".06"/><path fill="#232634" d="M10 10h10v10H10z" opacity=".06"/></svg>')
+  +sib-inline-svg('<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"><path fill="#{$obsidian-mist}" d="M0 0h10v10H0z" opacity="#{$opacity}"/><path fill="#{$obsidian-mist}" d="M10 10h10v10H10z" opacity="#{$opacity}"/></svg>')
   background-repeat: repeat
 ```
 
