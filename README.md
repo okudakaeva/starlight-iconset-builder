@@ -144,10 +144,10 @@ Load `starlight-iconset-builder` alongside your generated icon sets and auto-gen
 
 ### Mixins
 
-| Mixin                    | Parameters                                                                                                                                                                               | Description |
-|:-------------------------|:-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------| :--- |
-| <nobr>`+sib-icon`</nobr> | <nobr>`$icon-path`</nobr>, <nobr>`$fill: $sib-default-fill`</nobr>, <nobr>`$dims: true`</nobr>, <nobr>`$center: true`</nobr>, <nobr>`$important: false`</nobr>                           | Sets `background-image` as an encoded SVG data-URI, applies `no-repeat`, optional centering, and exact `width`/`height` from the SVG `viewBox`. `$sib-default-fill` defaults to `#000`. |
-| <nobr>`+sib-inline-svg`</nobr>        | <nobr>`$svg-raw`</nobr>, <nobr>`$important: false`</nobr>                                                                                                                                | Encodes any raw inline SVG string into a `background-image` data-URI without registering it in an iconset. |
+| Mixin                           | Parameters                                                                                                                          | Description |
+|:--------------------------------|:------------------------------------------------------------------------------------------------------------------------------------| :--- |
+| **+sib&#8209;icon**             | _$icon&#8209;path_, _$fill:&#160;$sib&#8209;default&#8209;fill_, _$dims:&#160;true_, _$center:&#160;true_, _$important:&#160;false_ | Sets `background-image` as an encoded SVG data-URI, applies `no-repeat`, optional centering, and exact `width`/`height` from the SVG `viewBox`. `$sib-default-fill` defaults to `#000`. |
+| **+sib&#8209;inline&#8209;svg** | _$svg&#8209;raw_, _$important:&#160;false_                                                                                                | Encodes any raw inline SVG string into a `background-image` data-URI without registering it in an iconset. |
 
 #### `+sib-inline-svg` Example
 Useful for one-off patterns, dividers, or decorative SVG backgrounds right inside your stylesheet:
@@ -160,10 +160,10 @@ Useful for one-off patterns, dividers, or decorative SVG backgrounds right insid
 
 ### Functions
 
-| Function                      | Parameters                | Returns | Description |
-|:------------------------------|:--------------------------| :--- | :--- |
-| <nobr>`sib-icon-width`</nobr> | <nobr>`$icon-path`</nobr> | `px` | Returns the parsed width of the icon (useful for `calc()` expressions). |
-| <nobr>`sib-icon-height`</nobr>       | <nobr>`$icon-path`</nobr> | `px` | Returns the parsed height of the icon. |
+| Function                      | Parameters         | Returns | Description |
+|:------------------------------|:-------------------| :--- | :--- |
+| **sib&#8209;icon&#8209;width** | _$icon&#8209;path_ | `px` | Returns the parsed width of the icon (useful for `calc()` expressions). |
+| **sib&#8209;icon&#8209;height**       | _$icon&#8209;path_       | `px` | Returns the parsed height of the icon. |
 
 #### `sib-icon-width` & `sib-icon-height` Example
 Use dimension helpers to align padding, containers, or badges dynamically without hardcoding pixel sizes:
@@ -205,4 +205,6 @@ npx sib ./assets/icon-sets ./dist-demo --demo --colors ./src/styles/_palette.sas
    ```
 3. Serve the `dist` folder with any static server (e.g., `npx serve dist`) and open it in your browser.
 
-## License (MIT © [Oksana Kudakaeva](https://github.com/okudakaeva)
+## License
+
+MIT © [Oksana Kudakaeva](https://github.com/okudakaeva)
