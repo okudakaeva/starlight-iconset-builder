@@ -12,6 +12,7 @@ class DemoView {
 
         this.appNode = document.createElement('div');
         this.searchNode = document.createElement('div');
+        this.footerNode = document.createElement('footer');
         this.listNode = document.createElement('div');
 
         this.appNode.id = 'app';
@@ -20,6 +21,7 @@ class DemoView {
 
         this.appNode.appendChild(this.searchNode);
         this.appNode.appendChild(this.listNode);
+        this.appNode.appendChild(this.footerNode);
         document.body.appendChild(this.appNode);
     }
 
@@ -428,9 +430,22 @@ class DemoView {
         }
     }
 
+    renderFooter() {
+        const officialLink = document.createElement('a');
+        officialLink.href = 'https://github.com/okudakaeva/starlight-iconset-builder';
+        officialLink.target = '_blank';
+        officialLink.rel = 'noopener noreferrer';
+        officialLink.innerText = 'Starlight Iconset Builder';
+
+        this.footerNode.className = 'footer';
+        this.footerNode.innerText = 'Generated with ';
+        this.footerNode.appendChild(officialLink);
+    }
+
     render () {
         this.renderToolbar();
         this.renderList();
+        this.renderFooter();
     }
 }
 

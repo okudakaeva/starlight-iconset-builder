@@ -182,13 +182,13 @@ body
 .search
   padding: $block-padding
   position: fixed
-  background: var(--light)
+  background: var(--obsidian-mist)
   width: $full
   box-sizing: border-box
   z-index: 1000
   top: 0
   left: 0
-  border-bottom: $border-w solid var(--moonlight-cloud)
+  box-shadow: 0 $shadow-w $gap-sm color-mix(in srgb, var(--obsidian-mist) 24%, transparent)
   display: flex
   gap: $gap-sm
   align-items: center
@@ -352,13 +352,14 @@ body
     background-color: var(--dusk-pebble)
     margin-top: -2px
 
-.demo-footer
+.footer
   margin-top: $gap-lg * 2
   padding: $gap-lg $block-gap
   border-top: $border-w solid var(--moonlight-cloud)
   text-align: center
   font-size: $font-bs
-  color: var(--dusk-pebble)
+  background-color: var(--obsidian-mist)
+  color: var(--light)
 
   a
     color: var(--cornflower-dream)
@@ -367,3 +368,11 @@ body
 
     &:hover
       text-decoration: underline
+
+    &:before
+      content: ''
+      display: inline-block
+      +sib-inline-svg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path d="M16 5l2.6 8.4L27 16l-8.4 2.6L16 27l-2.6-8.4L5 16l8.4-2.6z" fill="#{$sib-cornflower-dream}" /><circle cx="23.5" cy="8.5" r="1.8" fill="#{$sib-butter-glow}" /></svg>')
+      width: 16px
+      height: 16px
+      margin-right: $gap-sm
