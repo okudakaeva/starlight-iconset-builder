@@ -2,7 +2,7 @@ const fs = require('fs');
 const path = require('path');
 const sass = require('sass');
 const { generateAllSets } = require('./core-generator');
-const { getDemoColors } = require('./build-colors');
+const { generatePaletteFile } = require('./build-colors');
 
 const ROOT_DIR = path.resolve(__dirname, '..');
 const DEMO_SRC_DIR = path.join(ROOT_DIR, 'src', 'demo');
@@ -22,32 +22,16 @@ function encodeSvgDataUri (svgString, fillHex = '#232634') {
     return `data:image/svg+xml;charset=utf-8,${ encoded }`;
 }
 
-function writeDemoPaletteSass (outGeneratedDir, colorsSassPath, colors) {
-    const targetPalette = path.join(outGeneratedDir, '_palette.sass');
-    if (colorsSassPath && fs.existsSync(colorsSassPath)) {
-        let content = fs.readFileSync(colorsSassPath, 'utf8');
-        if (!content.includes('$sib-demo-palette')) {
-            const entries = colors.map((c) => `'${ c.name }': ${ c.variable }`).join(', ');
-            content += `\n$sib-demo-palette: (${ entries })\n`;
-        }
-        fs.writeFileSync(targetPalette, content, 'utf8');
-    } else {
-        fs.writeFileSync(targetPalette, '$sib-demo-palette: () !default\n', 'utf8');
-    }
-}
-
-function buildDemo ({ setsDir, outputDir, colorsSassPath }) {
+function buildDemo ({ setsDir, outputDir, colorsSassPath, isScss = false }) {
     const outGeneratedDir = path.join(outputDir, 'generated');
-    console.log(`🌟 Building Starlight Iconset Builder demo into ${ outputDir }...`);
+    console.log(`🌟 Building Starlight Iconset Builder demo (${ isScss ? 'SCSS' : 'Sass' }) into ${ outputDir }...`);
     fs.rmSync(outputDir, { recursive: true, force: true });
     ensureDir(outGeneratedDir);
 
-    const generatedSets = generateAllSets(setsDir, outGeneratedDir);
-    const colors = colorsSassPath ? getDemoColors(colorsSassPath) : [];
+    const generatedSets = generateAllSets(setsDir, outGeneratedDir, { isScss });
+    const { colors } = generatePaletteFile(colorsSassPath, outGeneratedDir, isScss);
     console.log(`📦 Processed ${ generatedSets.length } icon set(s).`);
     console.log(`🎨 Parsed ${ colors.length } color(s).`);
-
-    writeDemoPaletteSass(outGeneratedDir, colorsSassPath, colors);
 
     fs.copyFileSync(path.join(DEMO_SRC_DIR, 'index.html'), path.join(outputDir, 'index.html'));
     fs.copyFileSync(path.join(DEMO_SRC_DIR, 'demo.js'), path.join(outputDir, 'demo.js'));
