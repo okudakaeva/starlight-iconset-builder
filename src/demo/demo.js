@@ -321,6 +321,7 @@ class DemoView {
         const isNonStandard = parseInt(icon.width, 10) !== 24 || parseInt(icon.height, 10) !== 24;
         const labelNode = document.createElement('div');
         labelNode.className = 'label font-black';
+        labelNode.title = `Click to copy: ${ setName }/${ icon.name }`;
         labelNode.innerHTML = `${ setName }/${ this.highlightText(icon.name, query) }
 			<br/>
 			<span class="size ${ isNonStandard ? 'warning-size' : '' }">(${ icon.width } x ${ icon.height })</span>`;
@@ -351,6 +352,7 @@ class DemoView {
 
         const nameNode = document.createElement('div');
         nameNode.className = `label font-${ fontColor }`;
+        nameNode.title = `Click to copy: $sib-${ color.name }`;
         nameNode.innerHTML = `$sib-${ this.highlightText(color.name, query) }`;
         nameNode.addEventListener('click', async () => {
             await this.copyText(color.variable, `Copied variable <b>${ color.variable }</b>`);
@@ -358,6 +360,7 @@ class DemoView {
 
         const hexNode = document.createElement('div');
         hexNode.className = `label font-${ fontColor }`;
+        hexNode.title = `Click to copy: ${ color.hex }`;
         hexNode.innerHTML = this.highlightText(color.hex, query);
         hexNode.addEventListener('click', async () => {
             await this.copyText(color.hex, `Copied HEX <b>${ color.hex }</b>`);

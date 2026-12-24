@@ -28,6 +28,11 @@
   min-width: $dropdown-w
   box-sizing: border-box
 
+html
+  background-color: var(--obsidian-mist)
+  margin: 0
+  padding: 0
+
 body
   background-color: var(--light)
   color: var(--obsidian-mist)
@@ -62,11 +67,15 @@ body
     color: var(--twilight-slate)
 
 .block-wrapper
-  display: flex
-  flex-wrap: wrap
+  display: grid
+  grid-template-columns: repeat(auto-fill, minmax($item-w, 1fr))
   background-color: var(--light)
 
+  @media (max-width: #{$mobile})
+    grid-template-columns: repeat(auto-fill, minmax($item-w-mobile, 1fr))
+
   &:not(.colors)
+    border-top: $border-w solid color-mix(in srgb, var(--obsidian-mist) $bright, transparent)
     box-shadow: 0 $shadow-w $gap-bs color-mix(in srgb, var(--obsidian-mist) $bright, transparent)
     +checkerboard()
 
@@ -79,7 +88,6 @@ body
 
 .item
   font-size: $font-bs
-  width: $item-w
   height: $item-h
   box-sizing: border-box
 
@@ -120,13 +128,13 @@ body
 
 .icon
   text-align: center
-  border: $border-w solid color-mix(in srgb, var(--obsidian-mist) $muted, transparent)
+  border-right: $border-w solid color-mix(in srgb, var(--obsidian-mist) $bright, transparent)
+  border-bottom: $border-w solid color-mix(in srgb, var(--obsidian-mist) $bright, transparent)
   position: relative
   overflow: hidden
   box-sizing: border-box
   height: $item-icon-h
   padding-top: $gap-bs
-  margin: 0 (-$border-w) (-$border-w) 0
 
   .icon-wrapper
     display: inline-flex
@@ -187,6 +195,9 @@ body
 #app
   padding-top: $toolbar-h
 
+  @media (max-width: #{$mobile})
+    padding-top: $toolbar-h-mobile
+
 .search
   padding: $block-padding
   position: fixed
@@ -200,6 +211,10 @@ body
   display: flex
   gap: $gap-md
   align-items: center
+
+  @media (max-width: #{$mobile})
+    flex-direction: column
+    align-items: stretch
 
   .search-box
     position: relative
@@ -235,6 +250,9 @@ body
 
     &.is-open .fill-dropdown
       display: flex
+
+    @media (max-width: #{$mobile})
+      align-self: flex-end
 
   .active-fill-pill
     +dropdown()
