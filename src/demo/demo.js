@@ -11,9 +11,9 @@ class DemoView {
         this.debounceTimer = null;
 
         this.appNode = document.createElement('div');
-        this.searchNode = document.createElement('div');
+        this.searchNode = document.createElement('aside');
         this.footerNode = document.createElement('footer');
-        this.listNode = document.createElement('div');
+        this.listNode = document.createElement('main');
 
         this.appNode.id = 'app';
         this.searchNode.id = 'search';
@@ -25,7 +25,7 @@ class DemoView {
         document.body.appendChild(this.appNode);
     }
 
-    contrastYiq (hex, threshold = 128) {
+    contrastYiq (hex, threshold = 145) {
         const cleanHex = hex.replace('#', '');
         const fullHex = cleanHex.length === 3
                 ? cleanHex.split('').map((c) => c + c).join('')

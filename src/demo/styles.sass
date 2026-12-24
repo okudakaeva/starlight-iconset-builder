@@ -18,7 +18,7 @@
   --cornflower-dream: #{$sib-cornflower-dream}
   --sage-meadow: #{$sib-sage-meadow}
   --lilac-haze: #{$sib-lilac-haze}
-  --terracotta-clay: #{$sib-terracotta-clay}
+  --crimson-ember: #{$sib-crimson-ember}
 
 =checkerboard($fill: $sib-default-fill, $opacity: .06)
   +sib-inline-svg('<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"><path fill="#{$fill}" d="M0 0h10v10H0z" opacity="#{$opacity}"/><path fill="#{$fill}" d="M10 10h10v10H10z" opacity="#{$opacity}"/></svg>')
@@ -104,11 +104,19 @@ body
     border: $border-w solid currentColor
     background: transparent
     color: inherit
-    opacity: .65
+    opacity: 1
     cursor: pointer
 
     &:hover
-      opacity: 1
+      background-color: var(--obsidian-mist)
+      border-color: var(--obsidian-mist)
+      color: var(--light) !important
+
+      &.font-white:hover
+        background-color: var(--light)
+        border-color: var(--light)
+        color: var(--obsidian-mist) !important
+
 
 .icon
   text-align: center
@@ -163,11 +171,11 @@ body
   text-overflow: ellipsis
 
 .size
-  color: var(--dusk-pebble)
+  color: var(--twilight-slate)
   font-size: $font-sm
 
   &.warning-size
-    color: var(--terracotta-clay)
+    color: var(--crimson-ember)
     font-weight: 600
 
 .font-white
@@ -190,7 +198,7 @@ body
   left: 0
   box-shadow: 0 $shadow-w $gap-sm color-mix(in srgb, var(--obsidian-mist) 24%, transparent)
   display: flex
-  gap: $gap-sm
+  gap: $gap-md
   align-items: center
 
   .search-box

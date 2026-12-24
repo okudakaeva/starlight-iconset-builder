@@ -200,6 +200,16 @@ Explore the **[Live Demo Showcase](https://okudakaeva.github.io/starlight-iconse
 npx sib ./assets/icon-sets ./dist-demo --demo --colors ./src/styles/_palette.sass
 ```
 
+### 💡 Pro Tip: Automated WCAG Contrast Auditing for Your Palette
+
+Because the generated showcase renders every color token from `--colors` as an interactive swatch card with adaptive foreground text (`YIQ` luminance contrast) and action controls, you can use it as a **zero-config WCAG contrast validator** for your design system:
+
+1. Generate the demo with your palette:
+   ```bash
+   npx sib ./assets/icons ./dist-demo --demo --colors ./src/styles/_palette.sass
+   ```
+2. Open the page in Chrome and run **Lighthouse (Accessibility)** — `axe-core` will automatically audit every single color token card and flag any mid-tone shades that fail the `4.5:1` AA contrast threshold for text or buttons.
+
 ### Running the Built-in Example Showcase Locally
 
 1. The repository ships with curated example icon sets in `example/sets/` (`outline/`, `solid/`, `brands/`, `chart/`, `files/`, `misc/`, `user/`) built from open-source **MIT-licensed** icon collections (such as [Lucide](https://lucide.dev/icons/)), alongside a 27-shade pastel palette in `example/_palette.sass`.
