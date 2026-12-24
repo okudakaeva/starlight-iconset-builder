@@ -326,3 +326,28 @@ body
     border-radius: $gap-md
     font-size: $font-bs
     display: inline-block
+
+.section-hint
+  display: inline-block
+  margin-left: $gap-bs
+  font-size: $font-bs
+  line-height: $font-lg2
+  font-weight: 400
+  color: var(--twilight-slate)
+  vertical-align: middle
+
+  &:before
+    content: 'ℹ'
+    display: inline-block
+    text-shadow: 0 0 $shadow-w solid var(--light)
+    box-shadow: 0 0 $shadow-w solid var(--obsidian-mist)
+    border-radius: $half
+    line-height: $font-bs
+    height: $font-lg3
+    width: $font-lg3
+    text-align: center
+    vertical-align: middle
+    margin-right: $gap-sm
+    color: var(--light)
+    background-color: var(--dusk-pebble)
+    margin-top: -2px

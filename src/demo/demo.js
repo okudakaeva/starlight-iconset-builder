@@ -373,7 +373,11 @@ class DemoView {
         // Icons section
         const iconsSection = document.createElement('div');
         iconsSection.className = 'block';
-        iconsSection.innerHTML = '<h1>Icons</h1>';
+
+        const mainTitle = document.createElement('h1');
+        mainTitle.innerHTML = 'Icons <span class="section-hint">Click icon name to copy path</span>';
+        iconsSection.appendChild(mainTitle);
+
         const isLightFill = this.contrastYiq(this.activeFill, 200) === 'black';
 
         if (this.filteredSets.length) {
@@ -399,7 +403,11 @@ class DemoView {
         // Colors section
         const colorsSection = document.createElement('div');
         colorsSection.className = 'block';
-        colorsSection.innerHTML = '<h1>Colors</h1>';
+
+        const colorsTitle = document.createElement('h1');
+        colorsTitle.innerHTML = 'Colors <span class="section-hint">Click variable or HEX to copy</span>';
+        colorsSection.appendChild(colorsTitle);
+
         const wrapper = document.createElement('div');
 
         if (this.filteredColors.length) {

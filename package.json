@@ -1,7 +1,7 @@
 {
   "name": "starlight-iconset-builder",
   "version": "1.0.0",
-  "description": "Zero-config SVG iconset generator and inline data-URI mixin library for Sass with dynamic fill support",
+  "description": "Zero-config SVG iconset generator and inline data-URI Sass/SCSS mixin library with dynamic fill support",
   "keywords": [
     "sass",
     "scss",
@@ -36,6 +36,7 @@
     "scripts/",
     "src/lib/",
     "src/demo/",
+    "example/",
     "README.md",
     "LICENSE"
   ],
@@ -45,7 +46,7 @@
     "prepublishOnly": "npm test && npm run build"
   },
   "peerDependencies": {
-    "sass": "^1.33.0"
+    "sass": "^1.77.0"
   },
   "dependencies": {
     "sass": "^1.77.0",
