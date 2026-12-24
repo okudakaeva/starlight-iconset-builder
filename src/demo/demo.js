@@ -106,7 +106,7 @@ class DemoView {
             this.swatchNode.style.backgroundColor = this.activeFill;
         }
         if (this.fillLabelNode) {
-            this.fillLabelNode.textContent = `${ this.activeFillName } (${ this.activeFill })`;
+            this.fillLabelNode.textContent = `${ this.activeFillName }`;
         }
         if (this.fillDropdownNode) {
             this.fillDropdownNode.querySelectorAll('.fill-option').forEach((btn) => {
@@ -192,14 +192,17 @@ class DemoView {
             dot.style.backgroundColor = color.hex;
 
             const text = document.createElement('span');
-            text.textContent = `${ color.variable } (${ color.hex })`;
+            text.textContent = `${ color.variable }`;
 
             optionBtn.appendChild(dot);
             optionBtn.appendChild(text);
 
-            optionBtn.addEventListener('click', () => {
+            optionBtn.addEventListener('click', (e) => {
                 closePicker();
-                this.setActiveFill(color.hex, color.variable);
+
+                if (!e.currentTarget.classList.contains('is-active')) {
+                    this.setActiveFill(color.hex, color.variable);
+                }
             });
 
             this.fillDropdownNode.appendChild(optionBtn);

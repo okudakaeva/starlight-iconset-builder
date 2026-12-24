@@ -1,73 +1,86 @@
-@use "palette" as *
+@use "vars" as *
+@use "palette" as p
 @use "icons" as demo-icons
 
-$sib-demo-palette: () !default
-
 @use "../lib/index" as * with (
-	$sib-custom-colors: $sib-demo-palette,
+  $sib-default-fill: $sib-obsidian-mist,
+	$sib-custom-colors: p.$sib-demo-palette,
 	$sib-custom-icons: demo-icons.$sib-icons-list
 )
 
 :root
-  --light: #fff
-  --obsidian-mist: #232634
-  --twilight-slate: #414559
-  --dusk-pebble: #737994
-  --moonlight-cloud: #E6E9EF
-  --butter-glow: #F9E2AF
-  --cornflower-dream: #8CAAEE
-  --sage-meadow: #A6D189
-  --lilac-haze: #EAE2F8
-  --terracotta-clay: #E78284
+  --light: #{$sib-light}
+  --obsidian-mist: #{$sib-obsidian-mist}
+  --twilight-slate: #{$sib-twilight-slate}
+  --dusk-pebble: #{$sib-dusk-pebble}
+  --moonlight-cloud: #{$sib-moonlight-cloud}
+  --butter-glow: #{$sib-butter-glow}
+  --cornflower-dream: #{$sib-cornflower-dream}
+  --sage-meadow: #{$sib-sage-meadow}
+  --lilac-haze: #{$sib-lilac-haze}
+  --terracotta-clay: #{$sib-terracotta-clay}
 
+=checkerboard($fill: $sib-default-fill, $opacity: .06)
+  +sib-inline-svg('<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"><path fill="#{$fill}" d="M0 0h10v10H0z" opacity="#{$opacity}"/><path fill="#{$fill}" d="M10 10h10v10H10z" opacity="#{$opacity}"/></svg>')
+  background-repeat: repeat
+
+=dropdown()
+  min-width: $dropdown-w
+  box-sizing: border-box
 
 body
-  background-color: #ffffff
+  background-color: var(--light)
   color: var(--obsidian-mist)
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif
   margin: 0
   padding: 0
 
 .block
-  margin: 0 0 32px
-  max-width: 100%
+  margin: 0 0 $font-lg
+  max-width: $full
+  font-size: $font-bs
 
   h1,
-  h2
-    flex-basis: 100%
+  h2,
+  h3
     margin: 0
     text-transform: capitalize
-    padding: 12px 16px
+    padding: $block-padding
+    font-weight: normal
+
+  h1
+    font-size: $font-lg
 
   h2
-    margin-top: 12px
-    font-size: 18px
+    margin-top: $gap-bs
+    font-size: $font-lg2
+    color: var(--twilight-slate)
+
+  h3
+    margin-top: $gap-bs
+    font-size: $font-lg3
     color: var(--twilight-slate)
 
 .block-wrapper
   display: flex
   flex-wrap: wrap
-  background-color: #ffffff
-  background-repeat: repeat
+  background-color: var(--light)
 
   &:not(.colors)
-    box-shadow: 0 2px 12px color-mix(in srgb, var(--obsidian-mist) 12%, transparent)
-    +sib-inline-svg('<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"><path d="M0 0h10v10H0z" opacity=".06"/><path fill="#fff" d="M10 0h10v10H10z"/><path d="M10 10h10v10H10z" opacity=".06"/><path fill="#fff" d="M0 10h10v10H0z"/></svg>')
+    box-shadow: 0 $shadow-w $gap-bs color-mix(in srgb, var(--obsidian-mist) $bright, transparent)
+    +checkerboard()
 
   &--dark:not(.colors)
     background-color: var(--twilight-slate)
-    +sib-inline-svg('<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"><path fill="#fff" d="M0 0h10v10H0z" opacity=".05"/><path fill="#fff" d="M10 10h10v10H10z" opacity=".05"/></svg>')
+    +checkerboard($sib-light, .05)
 
     .icon
-      border-color: color-mix(in srgb, var(--light) 24%, transparent)
-
-      .icon-wrapper
-        background-color: color-mix(in srgb, var(--light) 6%, transparent)
+      border-color: color-mix(in srgb, var(--light) $quart, transparent)
 
 .item
-  font-size: 13px
-  width: 180px
-  height: 68px
+  font-size: $font-bs
+  width: $item-w
+  height: $item-h
   box-sizing: border-box
 
 .color
@@ -78,17 +91,17 @@ body
   transition: transform .12s ease
 
   &:hover
-    transform: translateY(-2px)
+    transform: translateY(-$shadow-w)
     z-index: 2
 
   .apply-fill-btn
     position: absolute
-    bottom: 4px
-    right: 6px
-    font-size: 11px
-    padding: 2px 6px
-    border-radius: 4px
-    border: 1px solid currentColor
+    bottom: $gap-sm
+    right: $gap-md
+    font-size: $font-sm
+    padding: $shadow-w $gap-md
+    border-radius: $gap-sm
+    border: $border-w solid currentColor
     background: transparent
     color: inherit
     opacity: .65
@@ -99,54 +112,51 @@ body
 
 .icon
   text-align: center
-  border: 1px solid color-mix(in srgb, var(--obsidian-mist) 6%, transparent)
+  border: $border-w solid color-mix(in srgb, var(--obsidian-mist) $muted, transparent)
   position: relative
   overflow: hidden
   box-sizing: border-box
-  height: 124px
-  padding-top: 12px
-  margin: 0 -1px -1px 0
+  height: $item-icon-h
+  padding-top: $gap-bs
+  margin: 0 (-$border-w) (-$border-w) 0
 
   .icon-wrapper
     display: inline-flex
     align-items: center
     justify-content: center
-    width: 40px
-    height: 40px
-    padding: 6px
-    border-radius: 6px
-    background-color: color-mix(in srgb, var(--obsidian-mist) 6%, transparent)
-    transition: background-color .18s ease
+    width: $icon-preview-sz
+    height: $icon-preview-sz
+    padding: $gap-md
 
     .icon-preview
-      max-width: 100%
-      max-height: 100%
+      max-width: $full
+      max-height: $full
       background-size: contain
 
 
   .badge-color
     position: absolute
-    top: 6px
-    right: 6px
-    font-size: 10px
-    padding: 1px 5px
-    border-radius: 4px
+    top: $gap-md
+    right: $gap-md
+    font-size: $font-sm
+    padding: $border-w $gap-md
+    border-radius: $gap-sm
     background-color: var(--lilac-haze)
     color: var(--obsidian-mist)
 
   .label
     position: absolute
-    width: 100%
+    width: $full
     bottom: 0
     left: 0
-    background-color: #ffffff
+    background-color: var(--light)
     box-sizing: border-box
-    border-top: 1px solid color-mix(in srgb, var(--obsidian-mist) 12%, transparent)
-    height: 44px
+    border-top: $border-w solid color-mix(in srgb, var(--obsidian-mist) $bright, transparent)
+    height: $label-h
     z-index: 1
 
 .label
-  padding: 4px 6px
+  padding: $gap-sm $gap-md
   cursor: pointer
   white-space: nowrap
   overflow: hidden
@@ -154,33 +164,33 @@ body
 
 .size
   color: var(--dusk-pebble)
-  font-size: 11px
+  font-size: $font-sm
 
   &.warning-size
     color: var(--terracotta-clay)
     font-weight: 600
 
 .font-white
-  color: #ffffff !important
+  color: var(--light) !important
 
 .font-black
   color: var(--obsidian-mist) !important
 
 #app
-  padding-top: 68px
+  padding-top: $toolbar-h
 
 .search
-  padding: 12px 16px
+  padding: $block-padding
   position: fixed
-  background: #ffffff
-  width: 100%
+  background: var(--light)
+  width: $full
   box-sizing: border-box
   z-index: 1000
   top: 0
   left: 0
-  border-bottom: 1px solid var(--moonlight-cloud)
+  border-bottom: $border-w solid var(--moonlight-cloud)
   display: flex
-  gap: 12px
+  gap: $gap-sm
   align-items: center
 
   .search-box
@@ -190,22 +200,22 @@ body
     &:after
       content: ''
       position: absolute
-      top: 50%
-      right: 12px
-      width: 18px
-      height: 18px
-      transform: translateY(-50%)
+      top: $half
+      right: $gap-bs
+      transform: translateY(-$half)
       background-repeat: no-repeat
-      +sib-inline-svg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#737994" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>')
+      width: $icon-search-sz
+      height: $icon-search-sz
+      +sib-inline-svg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#{$sib-twilight-slate}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>')
 
   .search-input
-    width: 100%
+    width: $full
     box-sizing: border-box
-    line-height: 28px
-    border: 1px solid var(--moonlight-cloud)
-    padding: 4px 38px 4px 12px
-    border-radius: 6px
-    font-size: 14px
+    line-height: $input-h
+    border: $border-w solid var(--moonlight-cloud)
+    padding: $gap-sm $search-icon-cell $gap-sm $gap-bs
+    border-radius: $gap-md
+    font-size: $font-lg3
     color: var(--obsidian-mist)
     outline: none
 
@@ -219,31 +229,34 @@ body
       display: flex
 
   .active-fill-pill
+    +dropdown()
+    height: $search-h
     display: inline-flex
     align-items: center
-    gap: 8px
-    padding: 6px 12px
+    gap: $gap-md
+    padding: $gap-md $gap-lg $gap-md $gap-bs
     border: none
-    border-radius: 6px
+    border-radius: $gap-md
     background-color: var(--moonlight-cloud)
     color: var(--obsidian-mist)
     font-family: inherit
-    font-size: 13px
+    font-size: $font-bs
     font-weight: 500
     white-space: nowrap
     cursor: pointer
 
     &:after
       content: '▾'
-      font-size: 11px
+      font-size: $font-lg2
       color: var(--twilight-slate)
-      margin-left: 2px
+      position: absolute
+      right: $gap-bs
 
   .swatch
-    width: 14px
-    height: 14px
-    border-radius: 50%
-    border: 1px solid color-mix(in srgb, var(--obsidian-mist) 25%, transparent)
+    width: $icon-swatch-sz
+    height: $icon-swatch-sz
+    border-radius: $half
+    border: $border-w solid color-mix(in srgb, var(--obsidian-mist) $quart, transparent)
     flex-shrink: 0
 
   .fill-prefix
@@ -251,65 +264,65 @@ body
     font-weight: 500
 
   .fill-dropdown
+    +dropdown()
     display: none
     flex-direction: column
     position: absolute
-    top: calc(100% + 6px)
+    top: $dropdown-offset
     right: 0
-    min-width: 260px
-    max-height: 320px
+    max-height: $dropdown-h
     overflow-y: auto
-    padding: 4px
-    background: #ffffff
-    border: 1px solid var(--moonlight-cloud)
-    border-radius: 8px
-    box-shadow: 0 8px 24px color-mix(in srgb, var(--obsidian-mist) 16%, transparent)
-    z-index: 1001
+    padding: $gap-sm
+    background: var(--light)
+    border: $border-w solid var(--moonlight-cloud)
+    border-radius: $gap-md
+    box-shadow: 0 $gap-bs $gap-lg color-mix(in srgb, var(--obsidian-mist) $bright, transparent)
+    z-index: 1000
 
   .fill-option
     display: flex
     align-items: center
-    gap: 8px
-    width: 100%
-    padding: 6px 10px
+    gap: $gap-md
+    width: $full
+    padding: $gap-md $gap-bs
     border: none
-    border-radius: 5px
+    border-radius: $gap-md
     background: transparent
     color: var(--obsidian-mist)
     font-family: inherit
-    font-size: 13px
+    font-size: $font-bs
     text-align: left
     cursor: pointer
 
     &:hover
-      background-color: color-mix(in srgb, var(--obsidian-mist) 6%, transparent)
+      background-color: color-mix(in srgb, var(--obsidian-mist) $muted, transparent)
 
     &.is-active
       background-color: var(--moonlight-cloud)
       font-weight: 600
 
 .nothing-found
-  padding: 48px 24px
+  padding: $nothing-found-padding
   text-align: center
   color: var(--dusk-pebble)
-  font-size: 15px
+  font-size: $font-lg3
 
 .highlight
-  background-color: color-mix(in srgb, var(--butter-glow) 90%, transparent)
-  padding: 1px 2px
-  border-radius: 2px
+  background-color: color-mix(in srgb, var(--butter-glow) $highlight-alpha, transparent)
+  padding: $border-w
+  border-radius: $shadow-w
 
 .noty-overlay
   position: fixed
   z-index: 100
-  top: 72px
-  right: 16px
+  top: $noty-offset
+  right: $block-gap
 
   .noty
-    padding: 10px 14px
+    padding: $gap-md $gap-bs
     background-color: var(--sage-meadow)
-    box-shadow: 0 4px 14px color-mix(in srgb, var(--obsidian-mist) 20%, transparent)
+    box-shadow: 0 $gap-sm $gap-bs color-mix(in srgb, var(--obsidian-mist) $fifth, transparent)
     color: var(--obsidian-mist)
-    border-radius: 6px
-    font-size: 13px
+    border-radius: $gap-md
+    font-size: $font-bs
     display: inline-block
