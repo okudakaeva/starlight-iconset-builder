@@ -22,7 +22,13 @@ function encodeSvgDataUri (svgString, fillHex = '#232634') {
     return `data:image/svg+xml;charset=utf-8,${ encoded }`;
 }
 
-function buildDemo ({ setsDir, outputDir, colorsSassPath, isScss = false }) {
+function buildDemo ({
+    setsDir,
+    outputDir,
+    colorsSassPath,
+    isScss = false,
+    isOfficial = false,
+}) {
     const outGeneratedDir = path.join(outputDir, 'generated');
     console.log(`🌟 Building Starlight Iconset Builder demo (${ isScss ? 'SCSS' : 'Sass' }) into ${ outputDir }...`);
     fs.rmSync(outputDir, { recursive: true, force: true });
@@ -33,7 +39,28 @@ function buildDemo ({ setsDir, outputDir, colorsSassPath, isScss = false }) {
     console.log(`📦 Processed ${ generatedSets.length } icon set(s).`);
     console.log(`🎨 Parsed ${ colors.length } color(s).`);
 
-    fs.copyFileSync(path.join(DEMO_SRC_DIR, 'index.html'), path.join(outputDir, 'index.html'));
+    const officialMetaPattern = /\s*<!-- OFFICIAL_META -->/;
+    let html = fs.readFileSync(path.join(DEMO_SRC_DIR, 'index.html'), 'utf8');
+
+    if (isOfficial) {
+        const officialLink = 'https://okudakaeva.github.io/starlight-iconset-builder/';
+        const officialPreview = 'og-preview.jpg';
+        const officialMeta = [
+            `<link rel="canonical" href="${ officialLink }" />`,
+            `<meta property="og:url" content="${ officialLink }" />`,
+        ].map((tag) => `\n    ${ tag }`).join('');
+
+        html = html.replace(officialMetaPattern, officialMeta);
+
+        const previewSrc = path.join(DEMO_SRC_DIR, officialPreview);
+        if (fs.existsSync(previewSrc)) {
+            fs.copyFileSync(previewSrc, path.join(outputDir, officialPreview));
+        }
+    } else {
+        html = html.replace(officialMetaPattern, '');
+    }
+
+    fs.writeFileSync(path.join(outputDir, 'index.html'), html, 'utf8');
     fs.copyFileSync(path.join(DEMO_SRC_DIR, 'demo.js'), path.join(outputDir, 'demo.js'));
 
     const demoStylesPath = path.join(DEMO_SRC_DIR, 'styles.sass');

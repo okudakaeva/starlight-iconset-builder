@@ -41,7 +41,7 @@
     "LICENSE"
   ],
   "scripts": {
-    "build": "node ./bin/cli.js ./example/sets ./dist --demo --colors ./example/_palette.sass",
+    "build": "node ./bin/cli.js ./example/sets ./dist --demo --official --colors ./example/_palette.sass",
     "test": "node --test",
     "prepublishOnly": "npm test && npm run build"
   },

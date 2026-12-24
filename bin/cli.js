@@ -41,6 +41,8 @@ if (args.includes('--help') || args.includes('-h') || args.length < 2) {
 const isBatch = args.includes('--batch') || args.includes('-b');
 const isDemo = args.includes('--demo') || args.includes('-d');
 const isScss = args.includes('--scss') || args.includes('-s');
+const isOfficial = args.includes('--official');
+
 
 let customColorsPath;
 const colorsFlagIdx = args.findIndex((a) => a === '--colors' || a === '-c');
@@ -72,6 +74,7 @@ try {
             outputDir,
             colorsSassPath: customColorsPath,
             isScss,
+            isOfficial,
         });
     } else if (isBatch) {
         console.log(`🌟 Generating all icon sets (${ isScss ? 'SCSS' : 'Sass' }) from: ${ sourceDir }`);
