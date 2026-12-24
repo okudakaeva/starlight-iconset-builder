@@ -27,9 +27,9 @@
   "sass": "src/lib/index.sass",
   "style": "src/lib/index.sass",
   "bin": {
-    "sib": "./bin/cli.js",
-    "sib-build": "./bin/cli.js",
-    "starlight-iconset-builder": "./bin/cli.js"
+    "sib": "bin/cli.js",
+    "sib-build": "bin/cli.js",
+    "starlight-iconset-builder": "bin/cli.js"
   },
   "files": [
     "bin/",
