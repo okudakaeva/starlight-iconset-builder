@@ -11,7 +11,7 @@ https://okudakaeva.github.io/starlight-iconset-builder/
 
 ---
 
-## Features
+## ✨ Features
 
 - **Zero Bundler Configuration:** Works purely with Dart Sass (`@use` / `@forward`). Just compile your Sass/SCSS and go.
 - **Sass & SCSS Output Support:** Generates indented `.sass` by default or `.scss` (with braces and semicolons) via `--scss` (`-s`).
@@ -22,20 +22,20 @@ https://okudakaeva.github.io/starlight-iconset-builder/
 
 ---
 
-## Why CSS Data-URIs? (Performance & Architecture)
+## ⚡ Why CSS Data-URIs? (Performance & Architecture)
 
 Modern web applications often render hundreds of icons per view (tables, menus, toolbars, cards). Inlining icons via `<svg>` components or `<use>` sprites bloats the DOM tree with thousands of extra nodes, slowing down initial render, style recalculation, and memory usage.
 
 **Starlight Iconset Builder** moves icon rendering entirely to the CSS layer:
-- **Slimmer DOM Tree:** Icons are rendered via `background-image` (`::before` / `::after` or utility classes) without extra `<svg>` / `<path>` DOM nodes.
-- **Zero Extra Network Requests:** Icons load together with your stylesheet—no FOUC (Flash of Unstyled Content) or waterfall requests for external SVG files.
-- **Trade-off & Best Practice:** Embedding SVGs increases the size of your compiled CSS file. For optimal loading performance, preload your stylesheet (`<link rel="preload" href="/styles.css" as="style">`) and leverage gzip/brotli compression, which compresses repetitive SVG markup extremely well.
-- **Single-Path Optimization:** Best compression and rendering results are achieved with monochrome SVGs whose shapes are merged into a single `<path>`. Because automated path merging can unpredictably distort complex geometries or break `fill-rule` cutouts, this step must be done and verified manually in a vector editor—this library intentionally does not (and will not) perform automatic path merging.
-- **Compile-Time Tree-Shaking:** Icons are generated as pure Sass functions rather than pre-built CSS classes. Only the icons you actually invoke via `+sib-icon` / `@include sib-icon` end up in the compiled CSS—unused icons add zero bytes.
+- **🌳 Slimmer DOM Tree:** Icons are rendered via `background-image` (`::before` / `::after` or utility classes) without extra `<svg>` / `<path>` DOM nodes.
+- **⚡ Zero Extra Network Requests:** Icons load together with your stylesheet—no FOUC (Flash of Unstyled Content) or waterfall requests for external SVG files.
+- **⚖️Trade-off & Best Practice:** Embedding SVGs increases the size of your compiled CSS file. For optimal loading performance, preload your stylesheet (`<link rel="preload" href="/styles.css" as="style">`) and leverage gzip/brotli compression, which compresses repetitive SVG markup extremely well.
+- **✏️ Single-Path Optimization:** Best compression and rendering results are achieved with monochrome SVGs whose shapes are merged into a single `<path>`. Because automated path merging can unpredictably distort complex geometries or break `fill-rule` cutouts, this step must be done and verified manually in a vector editor—this library intentionally does not (and will not) perform automatic path merging.
+- **✂️ Compile-Time Tree-Shaking:** Icons are generated as pure Sass functions rather than pre-built CSS classes. Only the icons you actually invoke via `+sib-icon` / `@include sib-icon` end up in the compiled CSS—unused icons add zero bytes.
 
 ---
 
-## Origin Story
+## 🛠️ Origin Story
 
 This library was born out of a real-world production bottleneck in large Angular and legacy AngularJS applications. Previously, inline SVG icons were injected via custom PostCSS plugins hooked directly into Webpack and `AngularCompilerPlugin` internals—causing slow builds, random build instability, and bloated Node.js memory limits.
 
@@ -43,7 +43,7 @@ Moving SVG processing out of the bundler pipeline into a standalone Sass code-ge
 
 ---
 
-## Installation
+## 📦 Installation
 
 ```bash
 npm install -D starlight-iconset-builder
@@ -53,7 +53,7 @@ npm install -D starlight-iconset-builder
 
 ---
 
-## Quick Start
+## 🚀 Quick Start
 
 ### 1. Generate Sass/SCSS Iconsets from Your SVGs
 
