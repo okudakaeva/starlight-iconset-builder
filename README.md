@@ -31,7 +31,7 @@ Modern web applications often render hundreds of icons per view (tables, menus, 
 - **⚡ Zero Extra Network Requests:** Icons load together with your stylesheet—no FOUC (Flash of Unstyled Content) or waterfall requests for external SVG files.
 - **⚖️ Trade-off & Best Practice:** Embedding SVGs increases the size of your compiled CSS file. For optimal loading performance, preload your stylesheet (`<link rel="preload" href="/styles.css" as="style">`) and leverage gzip/brotli compression, which compresses repetitive SVG markup extremely well.
 - **✏️ Single-Path Optimization:** Best compression and rendering results are achieved with monochrome SVGs whose shapes are merged into a single `<path>`. Because automated path merging can unpredictably distort complex geometries or break `fill-rule` cutouts, this step must be done and verified manually in a vector editor—this library intentionally does not (and will not) perform automatic path merging.
-- **✂️ Compile-Time Tree-Shaking:** Icons are generated as pure Sass functions rather than pre-built CSS classes. Only the icons you actually invoke via `+sib-icon` / `@include sib-icon` end up in the compiled CSS—unused icons add zero bytes.
+- **✂️ Compile-Time Tree-Shaking:** Icons are generated as pure Sass functions rather than pre-built CSS classes. Only the icons you actually invoke via `+sib-icon` / `@include sib-icon` end up in the compiled CSS&#8209;unused icons add zero bytes.
 
 ---
 
